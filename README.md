@@ -6,7 +6,7 @@
 
 Every Arabic web developer fights RTL bugs manually. Wrong text direction, broken CSS, overflow issues, missing Arabic fonts, inaccessible forms. raqeeb scans HTML/CSS and catches them all automatically.
 
-18 checks across 6 categories. An RTL Score from 0-100. Auto-fix for the most common issues.
+24 checks across 8 categories. An RTL Score from 0-100. Auto-fix for the most common issues.
 
 ## Install
 
@@ -38,12 +38,12 @@ raqeeb fix . --yes
 | `url` | Fetch a live URL and run all checks against it. Works with any public page. |
 | `report` | Generate a full RTL quality report with score (0-100) and category breakdown. |
 | `fix` | Auto-fix common issues: adds `dir="rtl"`, `lang="ar"`, replaces physical CSS with logical properties. Use `--yes` to skip confirmation. |
-| `explain` | List all 18 checks grouped by category with descriptions and severity levels. |
+| `explain` | List all 24 checks grouped by category with descriptions and severity levels. |
 | `init` | Generate a GitHub Actions workflow for CI integration. Use `--write` to create the file directly. |
 
 ## Checks
 
-raqeeb runs **18 checks** across **6 categories**:
+raqeeb runs **24 checks** across **8 categories**:
 
 ### Direction (3 checks)
 - **missing_dir_rtl** `ERR` — HTML lacks `dir="rtl"` when containing Arabic text

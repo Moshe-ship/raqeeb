@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>raqeeb — Arabic RTL Testing CLI</title>
-<meta name="description" content="Scan HTML/CSS for RTL bugs. 18 checks, 6 categories, RTL Score. Auto-fix Arabic layout issues.">
+<meta name="description" content="Scan HTML/CSS for RTL bugs. 24 checks, 8 categories, RTL Score. Auto-fix Arabic layout issues.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -229,7 +229,7 @@ footer a{color:var(--fg2)}
   <h1>raqeeb<span class="ar">رقيب</span></h1>
   <p class="hero-sub"><strong>bidi-guard</strong> protects your code. <strong>raqeeb</strong> protects your UI. Scan HTML/CSS for <strong>Arabic RTL layout bugs</strong> before your users find them.</p>
   <div class="stat-pill glass">
-    <div class="stat-num">18 checks &middot; 6 categories &middot; RTL Score</div>
+    <div class="stat-num">24 checks &middot; 8 categories &middot; RTL Score</div>
     <div class="stat-label">Automatic Arabic layout quality testing</div>
   </div>
   <div class="install-wrap glass">
@@ -278,8 +278,8 @@ footer a{color:var(--fg2)}
 </section>
 
 <section class="section" id="checks">
-  <div class="s-label">18 Checks</div>
-  <div class="s-title">Six categories. Every RTL bug covered.</div>
+  <div class="s-label">24 Checks</div>
+  <div class="s-title">Eight categories. Every RTL bug covered.</div>
   <div class="s-desc">raqeeb checks your HTML and CSS for the most common Arabic layout issues, from missing direction attributes to tight line-heights that clip diacritics.</div>
   <div class="check-grid">
     <div class="check-cat glass" data-a>
@@ -330,6 +330,22 @@ footer a{color:var(--fg2)}
         <li class="info">table_direction &mdash; table without dir attribute</li>
       </ul>
     </div>
+    <div class="check-cat glass" data-a>
+      <div class="cat-header"><h3>WCAG / A11y</h3><span class="count">2 checks</span></div>
+      <ul>
+        <li class="warn">aria_labels_not_arabic &mdash; English aria-labels on Arabic page</li>
+        <li class="info">button_text_not_arabic &mdash; English button text on Arabic page</li>
+      </ul>
+    </div>
+    <div class="check-cat glass" data-a>
+      <div class="cat-header"><h3>Layout Edge Cases</h3><span class="count">4 checks</span></div>
+      <ul>
+        <li class="info">scrollbar_direction &mdash; scroll on wrong side in RTL</li>
+        <li class="info">flexbox_rtl &mdash; flex-direction: row reverses in RTL</li>
+        <li class="warn">absolute_positioning &mdash; left/right instead of inset-inline</li>
+        <li class="info">text_overflow_ellipsis &mdash; ellipsis on wrong side in RTL</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -372,7 +388,7 @@ footer a{color:var(--fg2)}
     <div class="cmd glass" data-a><h3>url</h3><p>Fetch a live URL and run all checks against it. Works with any public page.</p></div>
     <div class="cmd glass" data-a><h3>report</h3><p>Full RTL quality report with score (0-100), category breakdown, and top issues to fix first.</p></div>
     <div class="cmd glass" data-a><h3>fix</h3><p>Auto-fix common issues. Adds dir="rtl", lang="ar", replaces physical CSS with logical. Use --yes to skip prompt.</p></div>
-    <div class="cmd glass" data-a><h3>explain</h3><p>List all 18 checks grouped by category with descriptions and severity levels.</p></div>
+    <div class="cmd glass" data-a><h3>explain</h3><p>List all 24 checks grouped by category with descriptions and severity levels.</p></div>
     <div class="cmd glass" data-a><h3>init</h3><p>Generate a GitHub Actions workflow for CI integration. Use --write to create the file directly.</p></div>
   </div>
 </section>
