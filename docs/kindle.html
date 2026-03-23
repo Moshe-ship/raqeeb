@@ -126,6 +126,11 @@ footer a{color:var(--ink2)}
 [data-a]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 [data-a].v{opacity:1;transform:none}
 
+@media(max-width:768px){
+  .section{padding:2.5rem 1.2rem}
+  .hero{padding:3rem 1.2rem 1.5rem}
+  .ch-title{font-size:1.3rem}
+}
 @media(max-width:600px){
   .section{padding:1.8rem 1rem}
   .hero{padding:2.5rem 1rem 1rem}
@@ -291,6 +296,14 @@ footer a{color:var(--ink2)}
       <li><span class="cat">Accessibility</span><span class="result fail">1/2 passed</span></li>
     </ul>
   </div>
+</section>
+
+<div class="section"><hr></div>
+
+<section class="section demo" style="text-align:center">
+  <div class="ch-num">Demo</div>
+  <div class="ch-title">See It</div>
+  <div data-a><img src="demo.gif" alt="raqeeb demo" loading="lazy" style="max-width:100%;border:1px solid var(--paper3);border-radius:var(--radius);box-shadow:0 3px 15px rgba(0,0,0,.07)"></div>
 </section>
 
 <div class="section"><hr></div>

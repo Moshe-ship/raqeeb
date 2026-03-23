@@ -629,6 +629,126 @@ def check_table_direction(content: str, filename: str) -> list[Issue]:
 
 
 # ---------------------------------------------------------------------------
+# WCAG & Accessibility (new)
+# ---------------------------------------------------------------------------
+
+
+def check_aria_labels_not_arabic(content: str, filename: str) -> list[Issue]:
+    """Detect aria-label/aria-labelledby with English text on Arabic pages."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r'aria-label="([^"]+)"', content, re.IGNORECASE):
+        text = match.group(1)
+        if not any("\u0600" <= c <= "\u06FF" for c in text) and len(text) > 3:
+            line = content[:match.start()].count("\n") + 1
+            issues.append(Issue(
+                check="aria_labels_not_arabic",
+                severity=Severity.WARNING,
+                file=filename, line=line, column=0,
+                message=f'aria-label is not Arabic: "{text[:30]}"',
+                snippet=content[match.start():match.start() + 60],
+            ))
+    return issues
+
+
+def check_button_text_not_arabic(content: str, filename: str) -> list[Issue]:
+    """Detect buttons with English text on Arabic pages."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r"<button[^>]*>([^<]+)</button>", content, re.IGNORECASE):
+        text = match.group(1).strip()
+        if text and not any("\u0600" <= c <= "\u06FF" for c in text) and len(text) > 2:
+            line = content[:match.start()].count("\n") + 1
+            issues.append(Issue(
+                check="button_text_not_arabic",
+                severity=Severity.INFO,
+                file=filename, line=line, column=0,
+                message=f'Button text is not Arabic: "{text[:30]}"',
+                snippet=content[match.start():match.start() + 60],
+            ))
+    return issues
+
+
+# ---------------------------------------------------------------------------
+# Layout edge cases (new)
+# ---------------------------------------------------------------------------
+
+
+def check_scrollbar_direction(content: str, filename: str) -> list[Issue]:
+    """Detect overflow-x/overflow-y without considering RTL scrollbar position."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r"overflow(?:-[xy])?\s*:\s*(?:auto|scroll)", content):
+        if "direction" not in content[max(0, match.start() - 200):match.start()]:
+            line = content[:match.start()].count("\n") + 1
+            issues.append(Issue(
+                check="scrollbar_direction",
+                severity=Severity.INFO,
+                file=filename, line=line, column=0,
+                message="overflow scroll/auto without nearby direction — scrollbar may appear on wrong side in RTL",
+                snippet=content[match.start():match.start() + 60],
+            ))
+    return issues
+
+
+def check_flexbox_without_rtl(content: str, filename: str) -> list[Issue]:
+    """Detect flexbox without considering RTL order reversal."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r"flex-direction\s*:\s*row", content):
+        line = content[:match.start()].count("\n") + 1
+        issues.append(Issue(
+            check="flexbox_rtl",
+            severity=Severity.INFO,
+            file=filename, line=line, column=0,
+            message="flex-direction: row reverses in RTL — verify layout order is correct",
+            snippet=content[match.start():match.start() + 60],
+        ))
+    return issues
+
+
+def check_absolute_positioning(content: str, filename: str) -> list[Issue]:
+    """Detect absolute/fixed positioning using left/right instead of inset-inline."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r"position\s*:\s*(?:absolute|fixed)", content):
+        context = content[match.start():min(len(content), match.start() + 300)]
+        if re.search(r"\b(?:left|right)\s*:", context) and "inset-inline" not in context:
+            line = content[:match.start()].count("\n") + 1
+            issues.append(Issue(
+                check="absolute_positioning",
+                severity=Severity.WARNING,
+                file=filename, line=line, column=0,
+                message="Absolute/fixed positioning uses left/right — use inset-inline-start/end for RTL",
+                snippet=content[match.start():match.start() + 60],
+            ))
+    return issues
+
+
+def check_text_overflow_ellipsis(content: str, filename: str) -> list[Issue]:
+    """Detect text-overflow: ellipsis which renders incorrectly in RTL."""
+    if not _has_arabic(content):
+        return []
+    issues = []
+    for match in re.finditer(r"text-overflow\s*:\s*ellipsis", content):
+        if "direction" not in content[max(0, match.start() - 200):match.start()]:
+            line = content[:match.start()].count("\n") + 1
+            issues.append(Issue(
+                check="text_overflow_ellipsis",
+                severity=Severity.INFO,
+                file=filename, line=line, column=0,
+                message="text-overflow: ellipsis may render on wrong side in RTL — add dir attribute",
+                snippet=content[match.start():match.start() + 60],
+            ))
+    return issues
+
+
+# ---------------------------------------------------------------------------
 # Check registry
 # ---------------------------------------------------------------------------
 
@@ -651,6 +771,13 @@ ALL_CHECKS: list = [
     check_meta_description_not_arabic,
     check_input_direction,
     check_table_direction,
+    # New checks
+    check_aria_labels_not_arabic,
+    check_button_text_not_arabic,
+    check_scrollbar_direction,
+    check_flexbox_without_rtl,
+    check_absolute_positioning,
+    check_text_overflow_ellipsis,
 ]
 
 CHECK_DESCRIPTIONS: dict[str, str] = {
@@ -672,4 +799,10 @@ CHECK_DESCRIPTIONS: dict[str, str] = {
     "meta_description_not_arabic": "Meta description not in Arabic on an Arabic page",
     "input_direction": "Input/textarea without explicit dir attribute",
     "table_direction": "Table without dir attribute for Arabic data",
+    "aria_labels_not_arabic": "aria-label with English text on an Arabic page",
+    "button_text_not_arabic": "Button text in English on an Arabic page",
+    "scrollbar_direction": "Scrollbar may appear on wrong side in RTL",
+    "flexbox_rtl": "flex-direction: row reverses in RTL — verify order",
+    "absolute_positioning": "Absolute/fixed position uses left/right instead of inset-inline",
+    "text_overflow_ellipsis": "text-overflow: ellipsis renders incorrectly in RTL",
 }
