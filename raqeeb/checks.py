@@ -150,6 +150,12 @@ _PHYSICAL_CSS_MAP: dict[str, str] = {
     "margin-right": "margin-inline-end",
     "padding-left": "padding-inline-start",
     "padding-right": "padding-inline-end",
+    "border-left": "border-inline-start",
+    "border-right": "border-inline-end",
+    "border-top-left-radius": "border-start-start-radius",
+    "border-top-right-radius": "border-start-end-radius",
+    "border-bottom-left-radius": "border-end-start-radius",
+    "border-bottom-right-radius": "border-end-end-radius",
     "text-align: left": "text-align: start",
     "text-align: right": "text-align: end",
     "float: left": "float: inline-start",
@@ -160,6 +166,8 @@ _PHYSICAL_CSS_MAP: dict[str, str] = {
 _POSITIONAL_MAP: dict[str, str] = {
     "left": "inset-inline-start",
     "right": "inset-inline-end",
+    "top": "inset-block-start",
+    "bottom": "inset-block-end",
 }
 
 
