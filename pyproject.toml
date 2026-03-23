@@ -1,0 +1,31 @@
+[project]
+name = "raqeeb"
+version = "0.1.0"
+description = "Arabic RTL testing CLI — scan HTML/CSS for RTL issues"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Musa the Carpenter" }]
+readme = "README.md"
+keywords = ["arabic", "rtl", "testing", "html", "css", "accessibility", "bidi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "httpx>=0.24.0",
+]
+
+[project.scripts]
+raqeeb = "raqeeb.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
